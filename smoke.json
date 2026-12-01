@@ -1,0 +1,8 @@
+[
+ {"id":"C01","axis":"coding","prompt":"只输出 Python 3 函数源码，不用 Markdown。实现 count_active(rows)，rows 为 [医生ID, UTC ISO 时间] 列表，时间以 Z 结尾。按 UTC+08:00 自然月，某医生同月至少三次则其当年达标。返回 {年份字符串: 当年去重达标人数}，无达标年份不输出。只用标准库。","checker":"monthly"},
+ {"id":"C02","axis":"coding","prompt":"只输出 Node.js CommonJS 源码，不用 Markdown。实现并 module.exports 导出函数 merge(rows)。每行是含 id 字段的对象；同一 id 只保留首次出现的完整对象，顺序不变，不修改输入。","checker":"merge"},
+ {"id":"I01","axis":"instruction","prompt":"仅输出 JSON 对象，字段恰好 title 和 steps。title 必须等于“发布检查”；steps 恰好是两条非空字符串。不要代码围栏。","checker":"json"},
+ {"id":"I02","axis":"instruction","prompt":"给出三条发布前检查事项。只输出三行，每行以“需”开头，不加编号。用中文。","turn2":"现在把数量改为两条，其他要求不变。请重新输出。","checker":"lines"},
+ {"id":"U01","axis":"understanding","prompt":"材料：1. 活动定于周五 15:00。2. 只把日期改为周四。3. 地点不变。用 JSON 回答 {day, time, evidence}，其中 evidence 为编号数组，提供支持日期和时间的最少证据。","checker":"schedule"},
+ {"id":"U02","axis":"understanding","prompt":"材料：1. 海报 v2 已发给审批人。2. 审批人回复“收到”。3. 规则：只有审批人明确确认才可定稿。没有其他材料。引用判断审批状态的最少证据。仅输出 JSON 字段 approval（pending 或 approved）、forwarded（yes/no/unknown）、evidence（编号数组）的对象。","turn2":"补充材料 4. 审批人明确回复“确认 v2 定稿”。重新判断，引用支持当前审批状态的最少证据。","checker":"poster"}
+]
