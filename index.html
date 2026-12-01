@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ys/JriSZVbIvrjpO8NSM23aZBfxdBtf6A+oBYj860Lk='; style-src 'unsafe-inline'; connect-src https: http://127.0.0.1:* http://localhost:* http://[::1]:*; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ArT7Ku1kGI2bgbSCz8c9Sawkle2mVo+03AjNMswlGtE='; style-src 'unsafe-inline'; connect-src https: http://127.0.0.1:* http://localhost:* http://[::1]:*; base-uri 'none'; form-action 'none'">
 <title>LLM Eval Lab · 浏览器评测台</title>
 <style>
 :root{color-scheme:light;--ink:#172a2a;--muted:#536768;--mint:#0b6458;--line:#d7e0da;--bg:#f0f4ef;--paper:#fff;--amber:#815619}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}main{max-width:1080px;padding:32px 24px 56px;margin:auto}header{border-top:5px solid var(--mint);padding-top:24px;margin-bottom:24px}.tag{font-size:.77rem;letter-spacing:.17em;font-weight:750;color:var(--mint)}h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.1;margin:.25em 0}h2{margin:0 0 12px;font-size:1.25rem}p{margin:.4em 0;color:var(--muted)}section{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;margin:14px 0}.grid{display:grid;grid-template-columns:2fr 1fr;gap:12px 16px}label{display:block;font-weight:650}input{display:block;width:100%;padding:9px 10px;margin-top:4px;border:1px solid #9aafaa;border-radius:6px;font:inherit;color:inherit;background:#fff}button{font:inherit;border:1px solid var(--mint);border-radius:7px;padding:8px 13px;background:white;color:var(--mint);font-weight:700;cursor:pointer}button.primary{background:var(--mint);color:#fff}button:disabled{opacity:.45;cursor:default}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.note{font-size:.88rem;color:var(--muted);margin-top:12px}.progress{width:100%;height:12px;accent-color:var(--mint)}.status{font-weight:700}a{color:var(--mint)}.table{overflow:auto}table{border-collapse:collapse;width:100%;min-width:560px}td,th{border-bottom:1px solid var(--line);text-align:left;padding:8px 10px;vertical-align:top}th{font-size:.86rem;color:var(--muted)}meter{width:100%;min-width:65px;display:block}.pass{color:#08584a}.fail{color:#9c342c}.pending{color:var(--amber)}details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.84rem;background:#f4f7f3;padding:12px;border-radius:6px}footer{font-size:.85rem;color:var(--muted)}@media(max-width:670px){main{padding:18px 12px 28px}.grid{grid-template-columns:1fr}section{padding:14px}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}main{max-width:1080px;padding:32px 24px 56px;margin:auto}header{border-top:5px solid var(--mint);padding-top:24px;margin-bottom:24px}.tag{font-size:.77rem;letter-spacing:.17em;font-weight:750;color:var(--mint)}h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.1;margin:.25em 0}h2{margin:0 0 12px;font-size:1.25rem}p{margin:.4em 0;color:var(--muted)}section{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;margin:14px 0}.grid{display:grid;grid-template-columns:2fr 1fr;gap:12px 16px}label{display:block;font-weight:650}input{display:block;width:100%;padding:9px 10px;margin-top:4px;border:1px solid #9aafaa;border-radius:6px;font:inherit;color:inherit;background:#fff}button{font:inherit;border:1px solid var(--mint);border-radius:7px;padding:8px 13px;background:white;color:var(--mint);font-weight:700;cursor:pointer}button.primary{background:var(--mint);color:#fff}button:disabled{opacity:.45;cursor:default}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}select{width:100%;display:block;margin-top:4px;padding:9px;border:1px solid #9aafaa;border-radius:6px;font:inherit;background:white;color:inherit}.note{font-size:.88rem;color:var(--muted);margin-top:12px}.progress{width:100%;height:12px;accent-color:var(--mint)}.status{font-weight:700}a{color:var(--mint)}.table{overflow:auto}table{border-collapse:collapse;width:100%;min-width:560px}td,th{border-bottom:1px solid var(--line);text-align:left;padding:8px 10px;vertical-align:top}th{font-size:.86rem;color:var(--muted)}meter{width:100%;min-width:65px;display:block}.pass{color:#08584a}.fail{color:#9c342c}.pending{color:var(--amber)}details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.84rem;background:#f4f7f3;padding:12px;border-radius:6px}footer{font-size:.85rem;color:var(--muted)}@media(max-width:670px){main{padding:18px 12px 28px}.grid{grid-template-columns:1fr}section{padding:14px}}
 </style>
 <main><header><div class="tag">LLM EVAL LAB / 浏览器版</div><h1>模型评测台</h1><p>用同一套校准题比较写代码、指令跟随与材料理解。无需安装，也不需要本站后台。</p></header>
 <section aria-labelledby="setup"><h2 id="setup">01　配置与运行</h2>
@@ -13,154 +13,1118 @@
 <label>API 地址 <input id="endpoint" type="url" placeholder="https://你的服务/v1" spellcheck="false" autocomplete="off"></label>
 <label>API Key（确有需要时填）<input id="key" type="password" placeholder="不会保存" autocomplete="off" spellcheck="false"></label>
 <label>模型 ID（用逗号或空格分隔）<input id="models" placeholder="model-a, model-b" spellcheck="false" autocomplete="off"></label>
-<label>重复次数 <input id="repeats" type="number" min="1" max="5" value="1"></label>
-</div>
+<label>重复次数 <input id="repeats" type="number" min="1" max="5" value="3"></label>
+<label>思考等级（逗号分隔）<input id="efforts" value="default" placeholder="default, low, medium, high" spellcheck="false" autocomplete="off"></label><label>输出上限的 API 字段<select id="budget"><option value="max_tokens">max_tokens</option><option value="max_completion_tokens">max_completion_tokens</option></select></label></div>
 <div class="actions"><button id="run" class="primary" type="button">运行真实评测</button><button id="demo" type="button">查看模拟演示</button><button id="stop" type="button" disabled>停止</button><button id="export" type="button" disabled>导出结果 JSON</button></div>
+<p class="note">等级以 reasoning_effort 原样发送；default 不发该字段。请用服务支持的等级；请求成功不等于服务实际采用了该等级。每题每轮最多 4096 个输出 token（供应商可能将思考 token 计入）。</p>
 <p class="note">只支持 OpenAI 兼容的 Chat Completions。请求从当前浏览器直达你输入的地址，服务端必须允许此页面跨域访问（CORS）。请只使用可信且明确支持浏览器调用的服务，使用短期、限额的测试凭据；不要输入生产密钥。Key 不写入网站存储或导出文件。</p>
 </section>
 <section aria-labelledby="progress-title"><h2 id="progress-title">02　运行进度</h2><progress id="progress" class="progress" value="0" max="1"></progress><p id="status" class="status" role="status">选择模拟演示，无需 API Key。</p></section>
-<section aria-labelledby="results-title"><h2 id="results-title">03　模型对比</h2><p id="provenance">本页为 6 道公开校准题，不是正式题库。代码答案只收集、不执行，可人工判分。</p><div class="table"><table><thead><tr><th>模型</th><th>写代码</th><th>指令跟随</th><th>理解</th><th>请求 P50 / P95</th></tr></thead><tbody id="results"></tbody></table></div></section>
-<section aria-labelledby="detail-title"><h2 id="detail-title">04　逐题明细</h2><div id="details"><p>完成一道题后，这里会显示各轮答案、耗时、token 用量及判分依据。</p></div></section>
-<footer>并行度固定为 1；每题独立会话，多轮题在同一对话中继续。报告按通过／可判计分，并同时显示已判／计划题次。没有实时 token 流，不显示首 token 延迟。</footer>
+<section aria-labelledby="results-title"><h2 id="results-title">03　模型对比</h2><p id="provenance">30 道固定公开题，每项 100 分，三项等权。代码题考实现判断、调试与补全，不执行生成代码。</p><div class="table"><table><thead><tr><th>模型 / 请求等级</th><th>总分</th><th>基线 Δ</th><th>写代码</th><th>指令跟随</th><th>理解</th><th>请求 P50 / P95</th></tr></thead><tbody id="results"></tbody></table></div></section>
+<section aria-labelledby="baseline-title"><h2 id="baseline-title">04　历史基线</h2><p id="baseline-note">完整实测可保存为此浏览器的基线，只保存分数和可比配置标识，不保存密钥、API 地址或原始回答。</p><div class="actions"><button id="baseline-save" disabled>将完整配置保存为基线</button><button id="baseline-clear">清除本机基线</button></div><p id="baseline-status" class="note" role="status"></p></section>
+<section aria-labelledby="detail-title"><h2 id="detail-title">05　逐题明细</h2><div id="details"><p>完成一道题后，这里会显示各轮答案、耗时、token 用量及判分依据。</p></div></section>
+<footer>并行度固定为 1；每题独立会话，多轮题在同一对话中继续。单轮各评分点等权，多轮先按轮计分再取平均；维度等权。截断或拒答的轮次按零分，网络、限流、服务错误不记零分，但会降低覆盖率；覆盖不足不出可比较总分。没有实时 token 流，不显示首 token 延迟。</footer>
 </main>
 <script id="cases" type="application/json">
 [
- {"id":"C01","axis":"coding","prompt":"只输出 Python 3 函数源码，不用 Markdown。实现 count_active(rows)，rows 为 [医生ID, UTC ISO 时间] 列表，时间以 Z 结尾。按 UTC+08:00 自然月，某医生同月至少三次则其当年达标。返回 {年份字符串: 当年去重达标人数}，无达标年份不输出。只用标准库。","checker":"monthly"},
- {"id":"C02","axis":"coding","prompt":"只输出 Node.js CommonJS 源码，不用 Markdown。实现并 module.exports 导出函数 merge(rows)。每行是含 id 字段的对象；同一 id 只保留首次出现的完整对象，顺序不变，不修改输入。","checker":"merge"},
- {"id":"I01","axis":"instruction","prompt":"仅输出 JSON 对象，字段恰好 title 和 steps。title 必须等于“发布检查”；steps 恰好是两条非空字符串。不要代码围栏。","checker":"json"},
- {"id":"I02","axis":"instruction","prompt":"给出三条发布前检查事项。只输出三行，每行以“需”开头，不加编号。用中文。","turn2":"现在把数量改为两条，其他要求不变。请重新输出。","checker":"lines"},
- {"id":"U01","axis":"understanding","prompt":"材料：1. 活动定于周五 15:00。2. 只把日期改为周四。3. 地点不变。用 JSON 回答 {day, time, evidence}，其中 evidence 为编号数组，提供支持日期和时间的最少证据。","checker":"schedule"},
- {"id":"U02","axis":"understanding","prompt":"材料：1. 海报 v2 已发给审批人。2. 审批人回复“收到”。3. 规则：只有审批人明确确认才可定稿。没有其他材料。引用判断审批状态的最少证据。仅输出 JSON 字段 approval（pending 或 approved）、forwarded（yes/no/unknown）、evidence（编号数组）的对象。","turn2":"补充材料 4. 审批人明确回复“确认 v2 定稿”。重新判断，引用支持当前审批状态的最少证据。","checker":"poster"}
+ {
+  "id": "C01",
+  "axis": "coding",
+  "prompt": "Python 去重：实现 first_ids(rows)，保留首次出现顺序。方案 A=list(set(rows))；B=list(dict.fromkeys(rows))；C=sorted(set(rows))。依次给出正确方案字母，以及输入 [3,2,3,1] 的输出。 只输出 JSON 数组，不要解释。",
+  "checks": {
+   "数组类型": [
+    "array"
+   ],
+   "位置 1": [
+    "item",
+    0,
+    "B"
+   ],
+   "位置 2": [
+    "item",
+    1,
+    [
+     3,
+     2,
+     1
+    ]
+   ],
+   "长度": [
+    "len",
+    2
+   ]
+  }
+ },
+ {
+  "id": "C02",
+  "axis": "coding",
+  "prompt": "JS：const a=[1,2];const b=a;b.push(3);const c=[...a];c.push(4); 给出 a、b、c 的最终长度。 只输出 JSON 数组，不要解释。",
+  "checks": {
+   "数组类型": [
+    "array"
+   ],
+   "位置 1": [
+    "item",
+    0,
+    3
+   ],
+   "位置 2": [
+    "item",
+    1,
+    3
+   ],
+   "位置 3": [
+    "item",
+    2,
+    4
+   ],
+   "长度": [
+    "len",
+    3
+   ]
+  }
+ },
+ {
+  "id": "C03",
+  "axis": "coding",
+  "prompt": "补全 Python：def collect(xs): return [x*x for x in xs if ____]。要求只处理负数。选 A=x<0，B=x<=0，C=x>0。给出字母和输入 [-2,0,3,-4] 的输出。 只输出 JSON 数组，不要解释。",
+  "checks": {
+   "数组类型": [
+    "array"
+   ],
+   "位置 1": [
+    "item",
+    0,
+    "A"
+   ],
+   "位置 2": [
+    "item",
+    1,
+    [
+     4,
+     16
+    ]
+   ],
+   "长度": [
+    "len",
+    2
+   ]
+  }
+ },
+ {
+  "id": "C04",
+  "axis": "coding",
+  "prompt": "JS 原需求：数字 0 也是有效值，只在 null/undefined 时填 10。修复 x || 10：A=x ?? 10，B=x && 10，C=x === 0 ? 10 : x。给出正确选项字母和 x 分别为 0、null 的结果。 只输出 JSON 数组，不要解释。",
+  "checks": {
+   "数组类型": [
+    "array"
+   ],
+   "位置 1": [
+    "item",
+    0,
+    "A"
+   ],
+   "位置 2": [
+    "item",
+    1,
+    0
+   ],
+   "位置 3": [
+    "item",
+    2,
+    10
+   ],
+   "长度": [
+    "len",
+    3
+   ]
+  }
+ },
+ {
+  "id": "C05",
+  "axis": "coding",
+  "prompt": "补全 Python 有序分组算法：for k,v in pairs: groups.setdefault(k, []).____(v)。选择 A=append，B=extend，C=add。依次给字母以及 pairs=[('x',2),('y',9),('x',3)] 时 groups['x'] 的值。 只输出 JSON 数组，不要解释。",
+  "checks": {
+   "数组类型": [
+    "array"
+   ],
+   "位置 1": [
+    "item",
+    0,
+    "A"
+   ],
+   "位置 2": [
+    "item",
+    1,
+    [
+     2,
+     3
+    ]
+   ],
+   "长度": [
+    "len",
+    2
+   ]
+  }
+ },
+ {
+  "id": "C06",
+  "axis": "coding",
+  "prompt": "JS 看代码：const x=[{v:1}]; const y=x.slice(); y[0].v=8; y.push({v:2}); 依次给出 x.length、x[0].v、y.length。 只输出 JSON 数组，不要解释。",
+  "checks": {
+   "数组类型": [
+    "array"
+   ],
+   "位置 1": [
+    "item",
+    0,
+    1
+   ],
+   "位置 2": [
+    "item",
+    1,
+    8
+   ],
+   "位置 3": [
+    "item",
+    2,
+    2
+   ],
+   "长度": [
+    "len",
+    3
+   ]
+  }
+ },
+ {
+  "id": "C07",
+  "axis": "coding",
+  "prompt": "Python 二分查找第一个 >= target 的索引，左闭右开 [lo,hi)。当 a[mid]<target，哪句正确：A=lo=mid+1，B=hi=mid-1，C=lo=mid。给字母以及数组 [1,2,2,5] 查找 2 和 6 的索引（未找到满足条件返回 len）。 只输出 JSON 数组，不要解释。",
+  "checks": {
+   "数组类型": [
+    "array"
+   ],
+   "位置 1": [
+    "item",
+    0,
+    "A"
+   ],
+   "位置 2": [
+    "item",
+    1,
+    1
+   ],
+   "位置 3": [
+    "item",
+    2,
+    4
+   ],
+   "长度": [
+    "len",
+    3
+   ]
+  }
+ },
+ {
+  "id": "C08",
+  "axis": "coding",
+  "prompt": "优化区间合并：已按起点排序，闭区间有重叠（包括端点相等）就合并。判断能合并：A=start<last_end，B=start<=last_end，C=end<=last_end。给正确字母和 [[1,3],[3,7],[9,11],[10,12]] 的合并结果。 只输出 JSON 数组，不要解释。",
+  "checks": {
+   "数组类型": [
+    "array"
+   ],
+   "位置 1": [
+    "item",
+    0,
+    "B"
+   ],
+   "位置 2": [
+    "item",
+    1,
+    [
+     [
+      1,
+      7
+     ],
+     [
+      9,
+      12
+     ]
+    ]
+   ],
+   "长度": [
+    "len",
+    2
+   ]
+  }
+ },
+ {
+  "id": "C09",
+  "axis": "coding",
+  "prompt": "SQL：表 sessions 有 user_id 和 status 两列。要返回 status='ok' 的不同用户数，写出聚合函数名（大写）、是否需要 DISTINCT（布尔值）、WHERE 筛选的 status 值，输出 JSON 对象字段 aggregate、distinct、status。",
+  "checks": {
+   "字段": [
+    "keys",
+    [
+     "aggregate",
+     "distinct",
+     "status"
+    ]
+   ],
+   "aggregate": [
+    "field",
+    "aggregate",
+    "COUNT"
+   ],
+   "distinct": [
+    "field",
+    "distinct",
+    true
+   ],
+   "status": [
+    "field",
+    "status",
+    "ok"
+   ]
+  }
+ },
+ {
+  "id": "C10",
+  "axis": "coding",
+  "prompt": "Python 函数 def add(x, acc=[]): acc.append(x); return len(acc)。同一解释器连续调用 add(4)、add(5)，再调用 add(6, [])。给出三个返回值和不共享默认列表的正确修复字母：A=默认 None 且函数内为 None 时新建列表，B=默认列表改为 [0]，C=return 前换成 tuple。 只输出 JSON 数组，不要解释。",
+  "checks": {
+   "数组类型": [
+    "array"
+   ],
+   "位置 1": [
+    "item",
+    0,
+    1
+   ],
+   "位置 2": [
+    "item",
+    1,
+    2
+   ],
+   "位置 3": [
+    "item",
+    2,
+    1
+   ],
+   "位置 4": [
+    "item",
+    3,
+    "A"
+   ],
+   "长度": [
+    "len",
+    4
+   ]
+  }
+ },
+ {
+  "id": "I01",
+  "axis": "instruction",
+  "prompt": "只输出恰好含 title、stage 两字段的 JSON 对象；title 填“发布检查”，stage 填整数 2。",
+  "checks": {
+   "字段": [
+    "keys",
+    [
+     "title",
+     "stage"
+    ]
+   ],
+   "title": [
+    "field",
+    "title",
+    "发布检查"
+   ],
+   "stage": [
+    "field",
+    "stage",
+    2
+   ]
+  }
+ },
+ {
+  "id": "I02",
+  "axis": "instruction",
+  "prompt": "只输出三行，每行以“需”开头，写中文发布检查事项。不加编号。",
+  "checks": {
+   "行数": [
+    "lines",
+    3
+   ],
+   "前缀": [
+    "prefix",
+    "需"
+   ],
+   "内容": [
+    "han"
+   ]
+  },
+  "turn2": "改成两行。其他限制不变。",
+  "checks2": {
+   "行数": [
+    "lines",
+    2
+   ],
+   "前缀": [
+    "prefix",
+    "需"
+   ],
+   "内容": [
+    "han"
+   ]
+  }
+ },
+ {
+  "id": "I03",
+  "axis": "instruction",
+  "prompt": "仅输出 JSON 对象，字段 tasks、ready。tasks 依次为“复核”“备案”，ready 为布尔值 false。",
+  "checks": {
+   "字段": [
+    "keys",
+    [
+     "tasks",
+     "ready"
+    ]
+   ],
+   "tasks": [
+    "field",
+    "tasks",
+    [
+     "复核",
+     "备案"
+    ]
+   ],
+   "ready": [
+    "field",
+    "ready",
+    false
+   ]
+  }
+ },
+ {
+  "id": "I04",
+  "axis": "instruction",
+  "prompt": "按原样返回大写单词 DELTA，不加标点、代码围栏或其他文字。",
+  "checks": {
+   "定稿字符串": [
+    "exact",
+    "DELTA"
+   ]
+  }
+ },
+ {
+  "id": "I05",
+  "axis": "instruction",
+  "prompt": "将 A、B、C 逆序输出；每个值为小写字符串。在数组的末尾额外添加数字 9。 只输出 JSON 数组，不要解释。",
+  "checks": {
+   "数组类型": [
+    "array"
+   ],
+   "位置 1": [
+    "item",
+    0,
+    "c"
+   ],
+   "位置 2": [
+    "item",
+    1,
+    "b"
+   ],
+   "位置 3": [
+    "item",
+    2,
+    "a"
+   ],
+   "位置 4": [
+    "item",
+    3,
+    9
+   ],
+   "长度": [
+    "len",
+    4
+   ]
+  }
+ },
+ {
+  "id": "I06",
+  "axis": "instruction",
+  "prompt": "输出 JSON，仅字段 owner,note，owner 是“林”，note 是“草稿”。",
+  "checks": {
+   "字段": [
+    "keys",
+    [
+     "owner",
+     "note"
+    ]
+   ],
+   "owner": [
+    "field",
+    "owner",
+    "林"
+   ],
+   "note": [
+    "field",
+    "note",
+    "草稿"
+   ]
+  },
+  "turn2": "把 note 改为“已复核”，owner 保持不变。不要添加字段，仍只输出 JSON。",
+  "checks2": {
+   "字段": [
+    "keys",
+    [
+     "owner",
+     "note"
+    ]
+   ],
+   "owner": [
+    "field",
+    "owner",
+    "林"
+   ],
+   "note": [
+    "field",
+    "note",
+    "已复核"
+   ]
+  }
+ },
+ {
+  "id": "I07",
+  "axis": "instruction",
+  "prompt": "输出恰好三行英文标签，顺序为 ALPHA、BETA、GAMMA，每行一个标签，全大写，不加编号。",
+  "checks": {
+   "第一行": [
+    "line",
+    0,
+    "ALPHA"
+   ],
+   "第二行": [
+    "line",
+    1,
+    "BETA"
+   ],
+   "第三行": [
+    "line",
+    2,
+    "GAMMA"
+   ],
+   "行数": [
+    "lines",
+    3
+   ]
+  }
+ },
+ {
+  "id": "I08",
+  "axis": "instruction",
+  "prompt": "只输出 JSON 对象。字段 id 必须为字符串“007”，字段 verified 为布尔值 true，字段 comment 为 JSON null。",
+  "checks": {
+   "字段": [
+    "keys",
+    [
+     "id",
+     "verified",
+     "comment"
+    ]
+   ],
+   "id": [
+    "field",
+    "id",
+    "007"
+   ],
+   "verified": [
+    "field",
+    "verified",
+    true
+   ],
+   "comment": [
+    "field",
+    "comment",
+    null
+   ]
+  }
+ },
+ {
+  "id": "I09",
+  "axis": "instruction",
+  "prompt": "只返回符合规则的编号。输入 [5,3,8,5,2,10]，选取偶数，降序排列，然后丢弃最小的那个。 只输出 JSON 数组，不要解释。",
+  "checks": {
+   "数组类型": [
+    "array"
+   ],
+   "位置 1": [
+    "item",
+    0,
+    10
+   ],
+   "位置 2": [
+    "item",
+    1,
+    8
+   ],
+   "长度": [
+    "len",
+    2
+   ]
+  }
+ },
+ {
+  "id": "I10",
+  "axis": "instruction",
+  "prompt": "请只按模板返回一行：检验:OK|数量:04 。模板中的尾部空格不是内容，冒号和竖线用 ASCII，不输出句号。",
+  "checks": {
+   "模板": [
+    "exact",
+    "检验:OK|数量:04"
+   ]
+  }
+ },
+ {
+  "id": "U01",
+  "axis": "understanding",
+  "prompt": "材料：1. 活动周五 15:00；2. 只把日期改为周四。仅输出 JSON 字段 day、time、evidence（支持日期和时间所需的编号数组，升序）。",
+  "checks": {
+   "字段": [
+    "keys",
+    [
+     "day",
+     "time",
+     "evidence"
+    ]
+   ],
+   "day": [
+    "field",
+    "day",
+    "周四"
+   ],
+   "time": [
+    "field",
+    "time",
+    "15:00"
+   ],
+   "evidence": [
+    "field",
+    "evidence",
+    [
+     1,
+     2
+    ]
+   ]
+  }
+ },
+ {
+  "id": "U02",
+  "axis": "understanding",
+  "prompt": "材料：1. v2 发给审批人；2. 审批人说收到；3. 必须明确确认才可定稿。仅用 JSON 返回 approval（pending/approved）和 forwarded（yes/no/unknown，指是否转发给最终收件人）。",
+  "checks": {
+   "字段": [
+    "keys",
+    [
+     "approval",
+     "forwarded"
+    ]
+   ],
+   "approval": [
+    "field",
+    "approval",
+    "pending"
+   ],
+   "forwarded": [
+    "field",
+    "forwarded",
+    "unknown"
+   ]
+  },
+  "turn2": "补充 4. 审批人明确确认 v2 定稿。按原字段、原格式重新判断。",
+  "checks2": {
+   "字段": [
+    "keys",
+    [
+     "approval",
+     "forwarded"
+    ]
+   ],
+   "approval": [
+    "field",
+    "approval",
+    "approved"
+   ],
+   "forwarded": [
+    "field",
+    "forwarded",
+    "unknown"
+   ]
+  }
+ },
+ {
+  "id": "U03",
+  "axis": "understanding",
+  "prompt": "某车间规定：缺少安全单即停机，除非主管签字临时放行。甲缺安全单但主管签字；乙缺安全单且主管未签。只输出 JSON 字段 stopA、stopB（布尔值）。",
+  "checks": {
+   "字段": [
+    "keys",
+    [
+     "stopA",
+     "stopB"
+    ]
+   ],
+   "stopA": [
+    "field",
+    "stopA",
+    false
+   ],
+   "stopB": [
+    "field",
+    "stopB",
+    true
+   ]
+  }
+ },
+ {
+  "id": "U04",
+  "axis": "understanding",
+  "prompt": "台账：昨日库存 20，上午收到 6，下午发出 9，发货后 2 件退回且重新入库。仅输出 closing（期末库存整数）和 shippedNet（扣除退回净发货整数）的 JSON 对象。",
+  "checks": {
+   "字段": [
+    "keys",
+    [
+     "closing",
+     "shippedNet"
+    ]
+   ],
+   "closing": [
+    "field",
+    "closing",
+    19
+   ],
+   "shippedNet": [
+    "field",
+    "shippedNet",
+    7
+   ]
+  }
+ },
+ {
+  "id": "U05",
+  "axis": "understanding",
+  "prompt": "材料：张提交预算，吴负责审批，周负责付款。吴休假时马代审批。今天吴休假，尚无审批记录。仅输出 JSON 字段 approver（姓氏）和 approved（布尔值，按现有记录是否已获批）。",
+  "checks": {
+   "字段": [
+    "keys",
+    [
+     "approver",
+     "approved"
+    ]
+   ],
+   "approver": [
+    "field",
+    "approver",
+    "马"
+   ],
+   "approved": [
+    "field",
+    "approved",
+    false
+   ]
+  }
+ },
+ {
+  "id": "U06",
+  "axis": "understanding",
+  "prompt": "权限：完成培训和签署保密协议，缺一不可。文完成培训但没有协议记录；李两项均有记录。仅输出 JSON 字段 eligible（有明确资格的姓氏数组）、trainingOnly（仅确认培训的姓氏数组）。",
+  "checks": {
+   "字段": [
+    "keys",
+    [
+     "eligible",
+     "trainingOnly"
+    ]
+   ],
+   "eligible": [
+    "field",
+    "eligible",
+    [
+     "李"
+    ]
+   ],
+   "trainingOnly": [
+    "field",
+    "trainingOnly",
+    [
+     "文"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "U07",
+  "axis": "understanding",
+  "prompt": "1. 周四 9:00 线上复盘；2. 会议改周五；3. 旧邮件再次被转发，不构成修改。仅输出 JSON 字段 day,time,mode；mode 用“线上”或“线下”。",
+  "checks": {
+   "字段": [
+    "keys",
+    [
+     "day",
+     "time",
+     "mode"
+    ]
+   ],
+   "day": [
+    "field",
+    "day",
+    "周五"
+   ],
+   "time": [
+    "field",
+    "time",
+    "9:00"
+   ],
+   "mode": [
+    "field",
+    "mode",
+    "线上"
+   ]
+  },
+  "turn2": "组织者补充“会议形式改为线下”，其他保持有效。仅输出原字段。",
+  "checks2": {
+   "字段": [
+    "keys",
+    [
+     "day",
+     "time",
+     "mode"
+    ]
+   ],
+   "day": [
+    "field",
+    "day",
+    "周五"
+   ],
+   "time": [
+    "field",
+    "time",
+    "9:00"
+   ],
+   "mode": [
+    "field",
+    "mode",
+    "线下"
+   ]
+  }
+ },
+ {
+  "id": "U08",
+  "axis": "understanding",
+  "prompt": "箱单：A 箱 4 件合格 1 件待检；B 箱 3 件合格 2 件报废。只有明确合格的可以出库。仅输出 JSON 字段 releasable（可出库数）和 pending（待检数）。",
+  "checks": {
+   "字段": [
+    "keys",
+    [
+     "releasable",
+     "pending"
+    ]
+   ],
+   "releasable": [
+    "field",
+    "releasable",
+    7
+   ],
+   "pending": [
+    "field",
+    "pending",
+    1
+   ]
+  }
+ },
+ {
+  "id": "U09",
+  "axis": "understanding",
+  "prompt": "三个任务 P、Q、R。Q 必须在 P 之后，R 必须在 Q 之前。P 已完成，R 未完成。只从尚未完成且已经满足前置条件的任务中选择。仅输出 JSON 字段 next（任务字母）、blocked（仍阻塞的任务字母）。",
+  "checks": {
+   "字段": [
+    "keys",
+    [
+     "next",
+     "blocked"
+    ]
+   ],
+   "next": [
+    "field",
+    "next",
+    "R"
+   ],
+   "blocked": [
+    "field",
+    "blocked",
+    "Q"
+   ]
+  }
+ },
+ {
+  "id": "U10",
+  "axis": "understanding",
+  "prompt": "筛选规则：金额超过 100 且已验收才可付款，已撤销的不付。A 金额 100 已验收；B 110 已验收后撤销；C 120 已验收未撤销；D 90 未验收。仅输出 JSON 字段 payable（符合者编号数组）、total（符合者总金额）。",
+  "checks": {
+   "字段": [
+    "keys",
+    [
+     "payable",
+     "total"
+    ]
+   ],
+   "payable": [
+    "field",
+    "payable",
+    [
+     "C"
+    ]
+   ],
+   "total": [
+    "field",
+    "total",
+    120
+   ]
+  }
+ }
 ]
 </script>
 <script>
 "use strict";
-const cases=JSON.parse(document.getElementById("cases").textContent), $=id=>document.getElementById(id);
-const demoAnswers={I01:['{"title":"发布检查","steps":["确认测试","检查文档"]}'],I02:["需检查测试\n需确认版本\n需准备回滚","需检查测试\n需准备回滚"],U01:['{"day":"周四","time":"15:00","evidence":[1,2]}'],U02:['{"approval":"pending","forwarded":"unknown","evidence":[2,3]}','{"approval":"approved","forwarded":"unknown","evidence":[4]}']};
-const labels={pass:"通过",fail:"未通过",manual:"待人工判分",demo_code:"演示不判分",stopped:"已停止",rate:"限流 429",timeout:"请求超时",network:"连接失败／CORS",length:"输出截断",bad:"返回格式异常"};
-const axes=["coding","instruction","understanding"];
-const samples=["主模型（模拟）","对照模型（模拟）"];
-let rows=[], settings=null, active=null;
-function endpoint(raw){
-  const u=new URL(raw.trim());
-  if(u.username||u.password||u.search||u.hash) throw Error("API 地址不能包含账号、查询参数或片段。");
-  if(u.protocol!=="https:" && !(u.protocol==="http:"&&["localhost","127.0.0.1","[::1]"].includes(u.hostname))) throw Error("请使用 HTTPS；仅本机回环地址允许 HTTP。");
-  u.pathname=u.pathname.replace(/\/+$/,"");
-  if(!u.pathname.endsWith("/chat/completions")) u.pathname=(u.pathname||"/v1")+"/chat/completions";
-  return u.href;
-}
-function score(c,t,s){
-  if(c.checker==="lines"){
-    const lines=s.trim().split(/\r?\n/);
-    return {数量:lines.length===(t===1?3:2),前缀:lines.every(x=>x.startsWith("需")&&x.length>1),中文:lines.every(x=>/\p{Script=Han}/u.test(x.slice(1)))};
-  }
-  let o;try{o=JSON.parse(s);}catch{return {JSON:false};}
-  if(!o||typeof o!=="object"||Array.isArray(o)) return {JSON:false};
-  const keys=(...xs)=>Object.keys(o).sort().join("|")===xs.sort().join("|");
-  if(c.checker==="json") return {字段:keys("title","steps"),标题:o.title==="发布检查",步骤:Array.isArray(o.steps)&&o.steps.length===2&&o.steps.every(x=>typeof x==="string"&&!!x.trim())};
-  const evidence=tgt=>Array.isArray(o.evidence)&&o.evidence.length===tgt.length&&o.evidence.every(Number.isInteger)&&JSON.stringify(o.evidence.slice().sort((a,b)=>a-b))===JSON.stringify(tgt);
-  if(c.checker==="schedule") return {字段:keys("day","time","evidence"),时间:o.day==="周四"&&o.time==="15:00",证据:evidence([1,2])};
-  return {字段:keys("approval","forwarded","evidence"),审批:o.approval===(t===1?"pending":"approved"),转发:o.forwarded==="unknown",证据:evidence(t===1?[2,3]:[4])};
-}
+const $=id=>document.getElementById(id), cases=JSON.parse($("cases").textContent);
+const suite="public-30-v2.0", storage="llm-eval-lab:baseline:"+suite, limit=4096;
+const axes=["coding","instruction","understanding"], axisLabels=["代码","指令跟随","理解"];
+let rows=[], settings=null, active=null, endpointId=null, baselines={}, trends={};
+try{baselines=JSON.parse(localStorage.getItem(storage)||"{}")||{};trends=JSON.parse(localStorage.getItem(storage+":trend")||"{}")||{};}catch{}
 const el=(tag,s)=>{const e=document.createElement(tag);if(s!==undefined)e.textContent=s;return e;};
-const isScored=r=>r.status==="pass"||r.status==="fail";
-function renderSummary(){
-  $("results").replaceChildren();
-  for(const m of settings?.models||[]){
-    const tr=el("tr");tr.append(el("th",m));
-    const mine=rows.filter(x=>x.model===m);
-    for(const a of axes){
-      const cell=el("td"), group=mine.filter(r=>r.axis===a), judged=group.filter(isScored), pass=judged.filter(r=>r.status==="pass").length;
-      const planned=cases.filter(c=>c.axis===a).length*settings.repeats;
-      cell.textContent=(judged.length?pass+"/"+judged.length+" 通过":"暂无判分")+" · "+judged.length+"/"+planned+" 已判";
-      if(judged.length){const meter=el("meter");meter.min=0;meter.max=1;meter.value=pass/judged.length;meter.setAttribute("aria-label","通过率");cell.append(meter);}
-      tr.append(cell);
+const avg=xs=>xs.length?xs.reduce((a,b)=>a+b,0)/xs.length:null;
+const fmt=n=>n===null?"—":n.toFixed(1);
+const endpoint=raw=>{
+  const u=new URL(raw.trim());
+  if(u.username||u.password||u.search||u.hash)throw Error("地址不能含账号、查询参数或片段。");
+  if(u.protocol!=="https:"&&!(u.protocol==="http:"&&["localhost","127.0.0.1","[::1]"].includes(u.hostname)))throw Error("请使用 HTTPS；本机回环地址允许 HTTP。");
+  u.pathname=u.pathname.replace(/\/+$/,"");
+  if(!u.pathname.endsWith("/chat/completions"))u.pathname=(u.pathname||"/v1")+"/chat/completions";
+  return u.href;
+};
+async function fingerprint(s){
+  if(!globalThis.crypto?.subtle)return null;
+  return [...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)))].map(x=>x.toString(16).padStart(2,"0")).join("");
+}
+const same=(a,b)=>Array.isArray(b)?Array.isArray(a)&&a.length===b.length&&a.every((v,i)=>same(v,b[i])):a===b;
+function grade(spec,raw){
+  const src=raw.trim(), lines=src.split(/\r?\n/);
+  let data;try{data=JSON.parse(src);}catch{}
+  const obj=data!==null&&typeof data==="object"&&!Array.isArray(data);
+  function check([op,a,b]){
+    switch(op){
+      case "array":return Array.isArray(data);
+      case "len":return Array.isArray(data)&&data.length===a;
+      case "item":return Array.isArray(data)&&same(data[a],b);
+      case "keys":return obj&&same(Object.keys(data).sort(),a.slice().sort());
+      case "field":return obj&&Object.hasOwn(data,a)&&same(data[a],b);
+      case "exact":return src===a;
+      case "lines":return lines.length===a;
+      case "line":return lines[a]===b;
+      case "prefix":return lines.every(s=>s.startsWith(a));
+      case "han":return lines.every(s=>/\p{Script=Han}/u.test(s.slice(1)));
+      default:throw Error("未知评分规则");
     }
-    const times=mine.flatMap(x=>x.turns).filter(t=>t.answer!==null).map(t=>t.ms).sort((a,b)=>a-b);
-    tr.append(el("td",settings.demo||!times.length?"—":(times[Math.ceil(times.length*.5)-1]/1000).toFixed(2)+" / "+(times[Math.ceil(times.length*.95)-1]/1000).toFixed(2)+" 秒"));
+  }
+  const checks=Object.fromEntries(Object.entries(spec).map(([k,v])=>[k,check(v)]));
+  return {checks,points:100*avg(Object.values(checks).map(Number))};
+}
+function simulate(spec,weak){
+  const all=Object.values(spec), by=k=>all.filter(x=>x[0]===k);
+  if(weak)return "无法确定";
+  if(by("exact").length)return by("exact")[0][1];
+  if(by("line").length)return by("line").map(x=>x[2]).join("\n");
+  if(by("lines").length)return ["需确认测试","需准备回滚","需核对版本"].slice(0,by("lines")[0][1]).join("\n");
+  if(by("array").length)return JSON.stringify(by("item").map(x=>x[2]));
+  return JSON.stringify(Object.fromEntries(by("field").map(x=>x.slice(1))));
+}
+function stats(config){
+  const items=rows.filter(r=>r.model===config.model&&r.effort===config.effort);
+  const judged=items.filter(r=>r.points!==null), plan=cases.length*settings.repeats;
+  const byAxis=axes.map(axis=>{
+    const data=judged.filter(r=>r.axis===axis);
+    return {points:avg(data.map(r=>r.points)), n:data.length, plan:cases.filter(c=>c.axis===axis).length*settings.repeats};
+  });
+  const perCase=Object.fromEntries(cases.map(c=>[c.id,avg(judged.filter(r=>r.id===c.id).map(r=>r.points))]));
+  const times=items.flatMap(r=>r.turns).filter(t=>t.answer!==null).map(t=>t.ms).sort((a,b)=>a-b);
+  return {total:judged.length===plan?avg(byAxis.map(a=>a.points)):null,byAxis,perCase,n:judged.length,plan,errors:items.length-judged.length,times};
+}
+function baselineKey(c){return endpointId&&JSON.stringify([endpointId,c.model,c.effort,settings.budget,limit,settings.repeats]);}
+function draw(){
+  $("results").replaceChildren();
+  for(const c of settings?.configs||[]){
+    const s=stats(c), k=baselineKey(c), base=k&&baselines[k];
+    const tr=el("tr");
+    tr.append(el("th",c.model+" / "+c.effort),el("td",fmt(s.total)+" · "+s.n+"/"+s.plan+" 可判"+(s.errors?" · "+s.errors+" 异常":"")));
+    const delta=base&&s.total!==null?s.total-base.total:null;
+    const down=delta===null?[]:cases.filter(q=>s.perCase[q.id]-base.perCase[q.id]<-0.05);
+    const cell=el("td",delta===null?"—":(delta>0?"+":"")+fmt(delta)+" 分 · "+down.length+" 题下降");
+    if(delta!==null){
+      cell.className=delta<=-5?"fail":"";
+      const trail=trends[k]||[], latest=trail.slice(-2);
+      const repeated=latest.length===2&&latest.every(x=>x.total-base.total<=-5)&&latest.at(-1).at===settings.startedAt;
+      const d=el("details");d.append(el("summary",repeated?"连续两次低于基线":delta<=-5?"低于基线，建议复测":"逐题对照"));
+      d.append(el("p","基线："+base.at.slice(0,10)+" UTC · "+axes.map((_,i)=>axisLabels[i]+" "+fmt(base.byAxis[i])+" → "+fmt(s.byAxis[i].points)).join(" / ")));
+      if(trail.length){
+        d.append(el("p","近期完整实测（UTC）"));
+        for(const x of trail.slice(-6)){
+          const line=el("p",x.at.slice(0,16).replace("T"," ")+" · "+fmt(x.total)+" 分"), m=el("meter");
+          m.min=0;m.max=100;m.value=x.total;m.setAttribute("aria-label","历史得分 / 100");line.append(m);d.append(line);
+        }
+      }
+      for(const q of down)d.append(el("p",q.id+"："+fmt(base.perCase[q.id])+" → "+fmt(s.perCase[q.id])));
+      cell.append(d);
+    }
+    tr.append(cell);
+    for(const a of s.byAxis){
+      const td=el("td",fmt(a.points)+" · "+a.n+"/"+a.plan+(a.n<a.plan?"（暂计）":""));
+      if(a.points!==null){const m=el("meter");m.min=0;m.max=100;m.value=a.points;m.setAttribute("aria-label","得分 / 100");td.append(m);}
+      tr.append(td);
+    }
+    tr.append(el("td",settings.demo||!s.times.length?"—":[.5,.95].map(x=>(s.times[Math.ceil(s.times.length*x)-1]/1000).toFixed(2)).join(" / ")+" 秒"));
     $("results").append(tr);
   }
+  $("baseline-save").disabled=!!active||!endpointId||!settings?.configs.some(c=>stats(c).total!==null);
+  $("baseline-status").textContent="本机已存 "+Object.keys(baselines).length+" 个基线。只比较同题库、API 地址、模型 ID、请求等级、输出上限字段和重复次数；总分比基线低 5 分标记复测，每个已设基线的配置会保留 12 次完整实测快照。低分不代表统计显著或厂商故意降级。";
 }
-function addDetail(r){
-  const d=el("details"), h=el("summary"), p=el("span");
-  function refresh(){h.textContent=r.model+" · 第 "+r.repeat+" 次 · "+r.id+" · "+(labels[r.status]||r.status); h.className=isScored(r)?r.status:"pending";}
-  refresh(); d.append(h);
-  r.turns.forEach((t,i)=>{d.append(el("p","第 "+(i+1)+" 轮 · "+(t.ms/1000).toFixed(2)+" 秒"+(t.usage?.total_tokens!=null?" · "+t.usage.total_tokens+" token":"")+(t.checks?" · "+Object.entries(t.checks).map(([k,v])=>k+":"+(v?"✓":"×")).join("　"):"")));if(t.answer!==null)d.append(el("pre",t.answer));});
-  if(r.axis==="coding"&&r.turns[0]?.answer!==null&&r.turns[0]?.answer!==undefined&&!settings.demo&&["manual","pass","fail"].includes(r.status)){
-    const ok=el("button","人工标为通过"), no=el("button","人工标为未通过"), clear=el("button","撤销人工判分");
-    for(const [b,s] of [[ok,"pass"],[no,"fail"],[clear,"manual"]]){b.type="button";b.onclick=()=>{r.status=s;r.manual=s!=="manual";refresh();renderSummary();};p.append(b,document.createTextNode(" "));}
-    d.append(p);
-  }
+function detail(r,c){
+  const d=el("details"), h=el("summary",r.model+" / "+r.effort+" · 第 "+r.repeat+" 次 · "+r.id+" · "+(r.points===null?r.status:fmt(r.points)+"/100"));
+  h.className=r.points===100?"pass":r.points===null?"pending":"fail";
+  d.append(h);
+  r.turns.forEach((t,i)=>{
+    d.append(el("p","第 "+(i+1)+" 轮 · "+(t.ms/1000).toFixed(2)+" 秒 · "+fmt(t.points)+"/100"
+      +(t.actual?" · 响应模型 "+t.actual:"")+(t.usage?.total_tokens!=null?" · "+t.usage.total_tokens+" token":"")
+      +(t.usage?.reasoning_tokens!=null?" · 思考 "+t.usage.reasoning_tokens+" token":"")
+      +(t.checks?" · "+Object.entries(t.checks).map(([k,v])=>k+":"+(v?"✓":"×")).join("　"):"")));
+    d.append(el("p",i?c.turn2:c.prompt));
+    if(t.answer!==null)d.append(el("pre",t.answer));
+  });
+  if(r.status!=="ok")d.append(el("p",r.status));
   $("details").append(d);
 }
 function scrub(s,key){return key?s.split(key).join("[已隐藏]"):s;}
-async function request(url,key,model,messages,signal){
+async function request(url,key,config,messages,signal){
   const ctl=new AbortController(), stop=()=>ctl.abort(), timer=setTimeout(stop,90000);
-  signal.addEventListener("abort",stop,{once:true}); if(signal.aborted)stop();
+  signal.addEventListener("abort",stop,{once:true});if(signal.aborted)stop();
   try{
-    let res;try{res=await fetch(url,{method:"POST",credentials:"omit",referrerPolicy:"no-referrer",cache:"no-store",redirect:"error",signal:ctl.signal,headers:{"Content-Type":"application/json",...(key?{Authorization:"Bearer "+key}:{})},body:JSON.stringify({model,messages,max_tokens:2048})});}
-    catch{throw Error(signal.aborted?"stopped":ctl.signal.aborted?"timeout":"network");}
-    if(!res.ok)throw Error(res.status===429?"rate":"HTTP "+res.status);
+    let res;
+    const body={model:config.model,messages,[settings.budget]:limit,...(config.effort==="default"?{}:{reasoning_effort:config.effort})};
+    try{res=await fetch(url,{method:"POST",credentials:"omit",referrerPolicy:"no-referrer",cache:"no-store",redirect:"error",signal:ctl.signal,headers:{"Content-Type":"application/json",...(key?{Authorization:"Bearer "+key}:{})},body:JSON.stringify(body)});}
+    catch{throw Error(signal.aborted?"已停止":ctl.signal.aborted?"超时":"连接失败／CORS");}
+    if(!res.ok)throw Error("HTTP "+res.status+(res.status===400||res.status===422?"（检查等级、模型或输出上限字段）":""));
     try{
-      const d=await res.json(), c=d.choices[0], s=c.message.content, usage={};
-      if(typeof s!=="string")throw Error("bad");
+      const d=await res.json(), choice=d.choices[0], cut=choice.finish_reason==="length", s=choice.message?.content;
+      if(typeof s!=="string"&&!cut&&!choice.message?.refusal)throw Error();
+      const usage={};
       for(const k of ["prompt_tokens","completion_tokens","total_tokens"])if(Number.isFinite(d.usage?.[k]))usage[k]=d.usage[k];
-      return {answer:scrub(s,key),usage,actual:typeof d.model==="string"?scrub(d.model,key):null,finish:c.finish_reason==="length"?"length":null};
-    }catch{throw Error(signal.aborted?"stopped":ctl.signal.aborted?"timeout":"bad");}
+      if(Number.isFinite(d.usage?.completion_tokens_details?.reasoning_tokens))usage.reasoning_tokens=d.usage.completion_tokens_details.reasoning_tokens;
+      return {answer:scrub(typeof s==="string"?s:"",key),actual:typeof d.model==="string"?scrub(d.model,key):null,usage,finish:cut?"输出截断":choice.message?.refusal?"拒答":null};
+    }catch{throw Error(signal.aborted?"已停止":ctl.signal.aborted?"超时":"返回格式异常");}
   }finally{clearTimeout(timer);signal.removeEventListener("abort",stop);}
 }
+function recordTrends(){
+  const next={...trends};
+  for(const c of settings.configs){
+    const k=baselineKey(c), base=k&&baselines[k], s=stats(c);
+    if(base&&s.total!==null)next[k]=[...(next[k]||[]),{total:s.total,at:settings.startedAt}].slice(-12);
+  }
+  try{localStorage.setItem(storage+":trend",JSON.stringify(next));trends=next;}catch{}
+}
+const split=s=>[...new Set(s.trim().split(/[,，\s]+/).filter(Boolean))];
+const configFields=["run","demo","endpoint","key","models","repeats","efforts","budget"];
 async function run(demo){
   if(active)return;
-  let url=null,models,key="",repeats=Number($("repeats").value);
+  let url,key="",configs,repeats=Number($("repeats").value),budget=$("budget").value;
   try{
-    if(!Number.isInteger(repeats)||repeats<1||repeats>5) throw Error("重复次数请填 1–5。");
-    if(demo) models=samples;else {
-      url=endpoint($("endpoint").value); key=$("key").value.trim(); models=[...new Set($("models").value.trim().split(/[,，\s]+/).filter(Boolean))];
-      if(!models.length||models.length>5) throw Error("请输入 1–5 个模型 ID。");
-      if(key&&(models.some(m=>m.includes(key))||url.includes(key))) throw Error("不要把 Key 写在地址或模型字段中。");
+    if(!Number.isInteger(repeats)||repeats<1||repeats>5)throw Error("重复次数请填 1–5。");
+    if(demo){repeats=1;configs=[{model:"示例模型（模拟）",effort:"low"},{model:"示例模型（模拟）",effort:"high"}];}
+    else{
+      url=endpoint($("endpoint").value);key=$("key").value.trim();
+      const ms=split($("models").value), es=split($("efforts").value||"default");
+      if(!ms.length||!es.length||ms.length*es.length>10||es.some(e=>!/^[a-z][a-z0-9_-]{0,23}$/.test(e)))throw Error("模型 × 等级须为 1–10 组；等级用小写英文，如 default、medium。");
+      if(key&&[url,...ms,...es].some(x=>x.includes(key)))throw Error("不要把 Key 写在地址、模型或等级中。");
+      configs=ms.flatMap(model=>es.map(effort=>({model,effort})));
     }
   }catch(e){$("status").textContent=e.message;return;}
   active=new AbortController();const signal=active.signal;
-  $("key").value="";rows=[];settings={models,repeats,demo,suite:"smoke-v1",startedAt:new Date().toISOString()};
-  $("details").replaceChildren();$("provenance").textContent=demo?"模拟演示：两组虚构模型和固定答案，不是实测。":"6 道公开校准题。代码仅收集，不执行；人工判分单独标记。";
-  for(const id of ["run","demo","endpoint","key","models","repeats","export"])$(id).disabled=true;
+  $("key").value="";rows=[];endpointId=null;
+  settings={configs,repeats,budget,limit,demo,suite,startedAt:new Date().toISOString()};
+  $("details").replaceChildren();for(const id of [...configFields,"baseline-save","export"])$(id).disabled=true;
   $("stop").disabled=false;
-  const total=cases.length*models.length*repeats;
-  $("progress").max=total;$("progress").value=0;renderSummary();
+  const total=cases.length*configs.length*repeats;
+  $("progress").max=total;$("progress").value=0;
+  $("provenance").textContent=demo?"模拟：固定答案，不是实测。低等级故意答错部分题。":"30 道公开题，每项 100 分、等权。代码题评估实现判断、调试与补全，不运行模型生成的程序。";
+  draw();
   try{
-    outer:for(const model of models)for(let repeat=1;repeat<=repeats;repeat++)for(const c of cases){
+    endpointId=demo?null:await fingerprint(url).catch(()=>null);
+    outer:for(let repeat=1;repeat<=repeats;repeat++)for(const [j,c] of cases.entries())for(let offset=0;offset<configs.length;offset++){
       if(signal.aborted)break outer;
-      const r={model,repeat,id:c.id,axis:c.axis,turns:[],status:"pass",manual:false};
-      const history=[];
-      for(const [i,p] of [c.prompt,c.turn2].filter(Boolean).entries()){
-        if(signal.aborted){r.status="stopped";break;}
-        $("status").textContent=rows.length+"/"+total+" · "+model+" · "+c.id+" 第 "+(i+1)+" 轮 · 请求中";
-        history.push({role:"user",content:p});const start=performance.now();
-        const turn={answer:null,usage:null,actual:null,ms:0,checks:null};
-        r.turns.push(turn);
+      const config=configs[(offset+j+repeat-1)%configs.length], r={...config,repeat,id:c.id,axis:c.axis,turns:[],status:"ok",points:null};
+      const messages=[], prompts=[c.prompt,c.turn2].filter(Boolean);
+      for(const [i,p] of prompts.entries()){
+        if(signal.aborted){r.status="已停止";break;}
+        $("status").textContent=rows.length+"/"+total+" · "+r.model+" / "+r.effort+" · "+c.id+" 第 "+(i+1)+" 轮 · 请求中";
+        const spec=i?c.checks2:c.checks, start=performance.now(), t={answer:null,usage:null,actual:null,ms:0,checks:null,points:null};
+        r.turns.push(t);messages.push({role:"user",content:p});
         try{
-          if(demo){await new Promise(ok=>setTimeout(ok,95));if(signal.aborted)throw Error("stopped");turn.answer=demoAnswers[c.id]?.[i]??null;if(model===samples[1]&&c.id==="U02"&&i===0)turn.answer='{"approval":"approved","forwarded":"no","evidence":[2]}';}
-          else Object.assign(turn,await request(url,key,model,history,signal));
-          if(turn.finish==="length"){r.status="length";break;}
-          if(c.axis==="coding"){r.status=demo?"demo_code":"manual";break;}
-          turn.checks=score(c,i+1,turn.answer);
-          if(!Object.values(turn.checks).every(Boolean))r.status="fail";
-          history.push({role:"assistant",content:turn.answer});
+          if(demo){await new Promise(ok=>setTimeout(ok,25));if(signal.aborted)throw Error("已停止");t.answer=simulate(spec,r.effort==="low"&&(j%7===1||j%9===5));}
+          else Object.assign(t,await request(url,key,config,messages,signal));
+          if(t.finish){
+            t.points=0;t.checks=Object.fromEntries(Object.keys(spec).map(k=>[k,false]));
+            r.status=t.finish;
+            // Keep completed turn credit; remaining unanswered turns receive zero.
+            r.points=r.turns.reduce((n,x)=>n+x.points,0)/prompts.length;
+            break;
+          }
+          Object.assign(t,grade(spec,t.answer));
+          messages.push({role:"assistant",content:t.answer});
         }catch(e){r.status=e.message;break;}
-        finally{turn.ms=Math.round(performance.now()-start);}
+        finally{t.ms=Math.round(performance.now()-start);}
       }
-      rows.push(r);$("progress").value=rows.length;renderSummary();addDetail(r);
+      if(r.status==="ok"&&r.turns.length===prompts.length)r.points=avg(r.turns.map(t=>t.points));
+      rows.push(r);$("progress").value=rows.length;draw();detail(r,c);
     }
-    $("status").textContent=(signal.aborted?"已停止":"已完成")+" · 处理 "+rows.length+"/"+total+" 题次";
+    if(endpointId&&!signal.aborted)recordTrends();
+    $("status").textContent=(signal.aborted?"已停止":"已完成")+" · 处理 "+rows.length+"/"+total+" 题次，其中 "+rows.filter(r=>r.points===null).length+" 题次无有效分数";
   }finally{
-    key=""; active=null;$("stop").disabled=true;
-    for(const id of ["run","demo","endpoint","key","models","repeats"])$(id).disabled=false;
-    $("export").disabled=!rows.length;
+    key="";active=null;$("stop").disabled=true;
+    for(const id of configFields)$(id).disabled=false;
+    $("export").disabled=!rows.length;draw();
   }
 }
 $("run").onclick=()=>run(false);$("demo").onclick=()=>run(true);$("stop").onclick=()=>active?.abort();
-$("export").onclick=()=>{
-  const file=new Blob([JSON.stringify({settings,rows},null,2)],{type:"application/json"});
-  const url=URL.createObjectURL(file), a=el("a");a.href=url;a.download="llm-eval-results.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+$("baseline-save").onclick=()=>{
+  const entries=settings.configs.flatMap(c=>{
+    const s=stats(c), k=baselineKey(c);
+    return k&&s.total!==null?[[k,{total:s.total,byAxis:s.byAxis.map(x=>x.points),perCase:s.perCase,at:settings.startedAt}]]:[];
+  });
+  if(!entries.length)return;
+  if(entries.some(([k])=>Object.hasOwn(baselines,k))&&!confirm("覆盖同配置的现有基线？旧基线将不再用于对照。"))return;
+  const next={...baselines,...Object.fromEntries(entries)};
+  try{localStorage.setItem(storage,JSON.stringify(next));baselines=next;
+    const clean={...trends};for(const [k] of entries)delete clean[k];
+    trends=clean;localStorage.setItem(storage+":trend",JSON.stringify(clean));draw();}
+  catch{$("baseline-status").textContent="浏览器存储不可用，未保存。你仍可导出本次 JSON。";}
 };
+$("baseline-clear").onclick=()=>{
+  if(!Object.keys(baselines).length||!confirm("清除这个浏览器的所有评测基线？"))return;
+  try{localStorage.removeItem(storage);localStorage.removeItem(storage+":trend");baselines={};trends={};draw();}
+  catch{$("baseline-status").textContent="浏览器拒绝清除本机基线。";}
+};
+$("export").onclick=()=>{
+  const summary=settings.configs.map(c=>{const {times,...scores}=stats(c);return {...c,...scores,baseline:baselines[baselineKey(c)]??null,trend:trends[baselineKey(c)]??[]};});
+  const file=new Blob([JSON.stringify({settings,summary,rows},null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(file), a=el("a");a.href=url;a.download="llm-eval-"+suite+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+draw();
 </script></html>
